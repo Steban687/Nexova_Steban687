@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nexova Solutions — Talent acquisition, support and training</title>
+    <meta
+      name="description"
+      content="HR consultancy based in Valencia and Miami. Headhunting, outsourced support teams and corporate training since 2011."
+    />
+    <link rel="canonical" href="https://www.nexova.example/en/" />
+    <link rel="alternate" hreflang="es" href="https://www.nexova.example/" />
+    <link rel="alternate" hreflang="en" href="https://www.nexova.example/en/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Nexova Solutions — Talent acquisition, support and training" />
+    <meta
+      property="og:description"
+      content="Headhunting, outsourced support teams and corporate training since 2011."
+    />
+    <link rel="stylesheet" href="../css/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.nexova.example/#organization",
+            "name": "Nexova Solutions",
+            "url": "https://www.nexova.example/en/",
+            "description": "HR and talent consultancy: headhunting, outsourced customer support and corporate training.",
+            "foundingDate": "2011",
+            "numberOfEmployees": { "@type": "QuantitativeValue", "value": 120 },
+            "knowsLanguage": ["es", "en"],
+            "areaServed": ["ES", "US"],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer service",
+              "email": "contacto@nexova.example",
+              "availableLanguage": ["Spanish", "English"]
+            },
+            "location": [
+              {
+                "@type": "Place",
+                "name": "Nexova Solutions Valencia",
+                "address": { "@type": "PostalAddress", "addressLocality": "Valencia", "addressCountry": "ES" }
+              },
+              {
+                "@type": "Place",
+                "name": "Nexova Solutions Miami",
+                "address": {
+                  "@type": "PostalAddress",
+                  "addressLocality": "Miami",
+                  "addressRegion": "FL",
+                  "addressCountry": "US"
+                }
+              }
+            ],
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Nexova Solutions services",
+              "itemListElement": [
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Headhunting and recruitment" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Outsourced customer support" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Corporate training" } }
+              ]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.nexova.example/#website",
+            "url": "https://www.nexova.example/en/",
+            "name": "Nexova Solutions",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://www.nexova.example/#organization" }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="flex min-h-screen flex-col font-sans">
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-20 focus:rounded focus:bg-white focus:px-3 focus:py-2"
+      >Skip to content</a
+    >
+
+    <header class="sticky top-0 z-10 border-b border-slate-200 bg-white/95 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 sm:px-6">
+        <a href="index.html" class="flex items-center gap-2 text-base font-bold text-brand-900 sm:text-xl" aria-label="Nexova Solutions — Home">
+          <svg class="h-8 w-8 sm:h-9 sm:w-9" viewBox="0 0 40 40" role="img" aria-label="Nexova logo">
+            <rect width="40" height="40" rx="9" fill="#4338ca" />
+            <path d="M11 29V11h4l10 12V11h4v18h-4L15 17v12z" fill="#fff" />
+          </svg>
+          <span>Nexova<span class="text-brand-700"> Solutions</span></span>
+        </a>
+
+        <button
+          type="button"
+          id="menu-toggle"
+          class="rounded-md border border-slate-400 px-3 py-2 text-sm font-medium text-slate-800 lg:hidden"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          Menu
+        </button>
+
+        <nav id="site-nav" aria-label="Main navigation" class="hidden w-full lg:block lg:w-auto">
+          <ul class="flex flex-col gap-1 text-sm font-medium lg:flex-row lg:items-center lg:gap-4">
+            <li><a class="nav-link" href="#servicios">Services</a></li>
+            <li><a class="nav-link" href="#por-que">Why Nexova</a></li>
+            <li><a class="nav-link" href="#contacto">Contact</a></li>
+            <li>
+              <a class="btn-primary !px-4 !py-2" href="apply.html">Apply</a>
+            </li>
+            <li>
+              <a
+                class="nav-link border border-slate-300 !py-1"
+                href="../index.html"
+                hreflang="es"
+                lang="es"
+                aria-label="Switch language to Spanish"
+                >Español</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido" class="flex-1">
+      <section aria-labelledby="hero-title" class="bg-gradient-to-b from-brand-50 to-white">
+        <div class="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-2 lg:gap-10 lg:py-20">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-wide text-brand-700">
+              HR consultancy · Valencia · Miami
+            </p>
+            <h1 id="hero-title" class="mt-3 text-3xl font-bold leading-tight tracking-tight text-brand-900 sm:text-4xl lg:text-5xl">
+              We find, train and retain the talent your company needs
+            </h1>
+            <p class="mt-5 text-base text-slate-700 sm:mt-6 sm:text-lg">
+              Since 2011 we have helped technology, retail and financial services companies outsource their talent
+              management: headhunting, support teams and corporate training, backed by twelve years of experience and
+              a deep network of candidates and clients.
+            </p>
+            <div class="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:gap-4">
+              <a class="btn-primary" href="apply.html">I want to apply</a>
+              <a class="btn-secondary" href="#contacto">Talk to us</a>
+            </div>
+          </div>
+
+          <img
+            src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22360%22%20viewBox%3D%220%200%20480%20360%22%3E%3Crect%20width%3D%22480%22%20height%3D%22360%22%20rx%3D%2224%22%20fill%3D%22%23eef2ff%22%2F%3E%3Cpath%20d%3D%22M190%20170%20130%20112M290%20170%20350%20112M190%20205%20130%20252M290%20205%20350%20252%22%20stroke%3D%22%236366f1%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22240%22%20cy%3D%22180%22%20r%3D%2250%22%20fill%3D%22%234338ca%22%2F%3E%3Ccircle%20cx%3D%22240%22%20cy%3D%22160%22%20r%3D%2214%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M214%20207c4-17%2012-23%2026-23s22%206%2026%2023%22%20fill%3D%22%23fff%22%2F%3E%3Cg%20fill%3D%22%233730a3%22%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22100%22%20r%3D%2228%22%2F%3E%3Ccircle%20cx%3D%22360%22%20cy%3D%22100%22%20r%3D%2228%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22265%22%20r%3D%2228%22%2F%3E%3Ccircle%20cx%3D%22360%22%20cy%3D%22265%22%20r%3D%2228%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23fff%22%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2294%22%20r%3D%229%22%2F%3E%3Ccircle%20cx%3D%22360%22%20cy%3D%2294%22%20r%3D%229%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22259%22%20r%3D%229%22%2F%3E%3Ccircle%20cx%3D%22360%22%20cy%3D%22259%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M104%20116c3-10%209-14%2016-14s13%204%2016%2014m208%200c3-10%209-14%2016-14s13%204%2016%2014M104%20281c3-10%209-14%2016-14s13%204%2016%2014m208%200c3-10%209-14%2016-14s13%204%2016%2014%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+            alt="Illustration of a network of people connected around a central profile"
+            width="480"
+            height="360"
+            decoding="async"
+            class="mx-auto w-full max-w-md"
+          />
+        </div>
+
+        <div class="mx-auto max-w-6xl px-4 pb-14 sm:px-6">
+          <dl class="grid grid-cols-1 gap-4 min-[360px]:grid-cols-2 sm:grid-cols-4 sm:gap-6">
+            <div class="border-l-4 border-brand-600 pl-4">
+              <dt class="text-sm text-slate-700">Year founded</dt>
+              <dd class="text-3xl font-bold text-brand-900">2011</dd>
+            </div>
+            <div class="border-l-4 border-brand-600 pl-4">
+              <dt class="text-sm text-slate-700">Team members</dt>
+              <dd class="text-3xl font-bold text-brand-900">120</dd>
+            </div>
+            <div class="border-l-4 border-brand-600 pl-4">
+              <dt class="text-sm text-slate-700">Countries: Spain and the US</dt>
+              <dd class="text-3xl font-bold text-brand-900">2</dd>
+            </div>
+            <div class="border-l-4 border-brand-600 pl-4">
+              <dt class="text-sm text-slate-700">Business lines</dt>
+              <dd class="text-3xl font-bold text-brand-900">3</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="servicios" aria-labelledby="services-title" class="scroll-mt-20 py-16">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <h2 id="services-title" class="text-3xl font-bold text-brand-900">What we do</h2>
+          <p class="mt-2 text-slate-700">Three business lines covering the whole talent cycle.</p>
+          <ul class="mt-8 grid gap-6 md:grid-cols-3">
+            <li>
+              <article class="h-full rounded-lg border border-slate-200 p-6 shadow-sm">
+                <h3 class="text-lg font-semibold text-brand-800">Headhunting and recruitment</h3>
+                <p class="mt-2 text-slate-700">
+                  End-to-end processes for middle and senior management: briefing, search, CV screening, interviews and
+                  final hiring.
+                </p>
+              </article>
+            </li>
+            <li>
+              <article class="h-full rounded-lg border border-slate-200 p-6 shadow-sm">
+                <h3 class="text-lg font-semibold text-brand-800">Outsourced customer support</h3>
+                <p class="mt-2 text-slate-700">
+                  Dedicated support teams for technology, retail and finance companies, by phone, email and chat.
+                </p>
+              </article>
+            </li>
+            <li>
+              <article class="h-full rounded-lg border border-slate-200 p-6 shadow-sm">
+                <h3 class="text-lg font-semibold text-brand-800">Corporate training</h3>
+                <p class="mt-2 text-slate-700">
+                  Courses, workshops and webinars on leadership, communication, team management and soft skills.
+                </p>
+              </article>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="por-que" aria-labelledby="why-title" class="scroll-mt-20 bg-slate-50 py-16">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <h2 id="why-title" class="text-3xl font-bold text-brand-900">Why choose Nexova</h2>
+          <p class="mt-2 text-slate-700">Twelve years building the experience to get it right.</p>
+          <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <li>
+              <article class="h-full rounded-lg bg-white p-6 shadow-sm">
+                <h3 class="text-lg font-semibold text-brand-800">Industry experience</h3>
+                <p class="mt-2 text-slate-700">
+                  Over a decade selecting, training and supporting talent for mid-sized companies.
+                </p>
+              </article>
+            </li>
+            <li>
+              <article class="h-full rounded-lg bg-white p-6 shadow-sm">
+                <h3 class="text-lg font-semibold text-brand-800">A deep network</h3>
+                <p class="mt-2 text-slate-700">
+                  A candidate and client base built over the years that lets us reach hard-to-find profiles.
+                </p>
+              </article>
+            </li>
+            <li>
+              <article class="h-full rounded-lg bg-white p-6 shadow-sm">
+                <h3 class="text-lg font-semibold text-brand-800">Specialist consultants</h3>
+                <p class="mt-2 text-slate-700">
+                  A team of recruitment consultants who guide every process, from the initial briefing to onboarding.
+                </p>
+              </article>
+            </li>
+            <li>
+              <article class="h-full rounded-lg bg-white p-6 shadow-sm">
+                <h3 class="text-lg font-semibold text-brand-800">Technology that serves people</h3>
+                <p class="mt-2 text-slate-700">
+                  We automate manual tasks so our consultants can spend their time on what matters: people.
+                </p>
+              </article>
+            </li>
+            <li>
+              <article class="h-full rounded-lg bg-white p-6 shadow-sm">
+                <h3 class="text-lg font-semibold text-brand-800">Presence in two markets</h3>
+                <p class="mt-2 text-slate-700">Offices in Valencia and Miami, with service in Spanish and English.</p>
+              </article>
+            </li>
+            <li>
+              <article class="h-full rounded-lg bg-white p-6 shadow-sm">
+                <h3 class="text-lg font-semibold text-brand-800">Privacy and compliance</h3>
+                <p class="mt-2 text-slate-700">We handle candidate and client data in line with GDPR and CCPA.</p>
+              </article>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="contacto" aria-labelledby="contact-title" class="scroll-mt-20 bg-brand-800 py-16 text-white">
+        <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 md:grid-cols-2">
+          <div>
+            <h2 id="contact-title" class="text-3xl font-bold">Let's talk</h2>
+            <p class="mt-3 text-indigo-100">
+              Tell us what your company needs or send us your application. We will get back to you as soon as possible.
+            </p>
+            <a
+              class="mt-6 inline-block rounded-md bg-white px-6 py-3 font-semibold text-brand-800 hover:bg-brand-50"
+              href="apply.html"
+              >Send my application</a
+            >
+          </div>
+          <address class="space-y-4 not-italic">
+            <p>
+              <span class="block text-sm font-semibold uppercase tracking-wide text-indigo-200">Email</span>
+              <a href="mailto:contacto@nexova.example" class="underline hover:text-indigo-100"
+                >contacto@nexova.example</a
+              >
+            </p>
+            <p>
+              <span class="block text-sm font-semibold uppercase tracking-wide text-indigo-200">Offices</span>
+              Valencia, Spain<br />
+              Miami, Florida, United States
+            </p>
+          </address>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-brand-900 text-indigo-100">
+      <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3">
+        <div>
+          <p class="text-lg font-bold text-white">Nexova Solutions</p>
+          <p class="mt-2 text-sm">Talent acquisition, support and corporate training.</p>
+        </div>
+        <nav aria-label="Footer links">
+          <ul class="space-y-2 text-sm">
+            <li><a class="hover:text-white hover:underline" href="#servicios">Services</a></li>
+            <li><a class="hover:text-white hover:underline" href="#por-que">Why Nexova</a></li>
+            <li><a class="hover:text-white hover:underline" href="apply.html">Apply</a></li>
+          </ul>
+        </nav>
+        <p class="text-sm">
+          <a class="hover:text-white hover:underline" href="mailto:contacto@nexova.example">contacto@nexova.example</a
+          ><br />
+          Valencia · Miami
+        </p>
+      </div>
+      <p class="border-t border-white/10 px-4 py-4 text-center text-xs sm:px-6">
+        © <span data-year>2026</span> Nexova Solutions. All rights reserved. We handle your data in line with GDPR and
+        CCPA.
+      </p>
+    </footer>
+
+    <script src="../js/site.js" defer></script>
+  </body>
+</html>

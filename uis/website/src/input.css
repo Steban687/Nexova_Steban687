@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white text-slate-900 antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-700;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-block rounded-md bg-brand-700 px-6 py-3 text-center font-semibold text-white hover:bg-brand-800;
+  }
+  .btn-secondary {
+    @apply inline-block rounded-md border border-brand-700 px-6 py-3 text-center font-semibold text-brand-700 hover:bg-brand-50;
+  }
+  .nav-link {
+    @apply block rounded px-2 py-2 text-slate-700 hover:text-brand-700 lg:inline-block;
+  }
+  .field-label {
+    @apply block text-sm font-medium text-slate-900;
+  }
+  .field-hint {
+    @apply text-sm text-slate-600;
+  }
+  .field-input {
+    @apply mt-1 block w-full rounded-md border border-slate-500 bg-white px-3 py-2 text-slate-900 transition-colors focus:border-brand-700 focus:ring-2 focus:ring-brand-100;
+  }
+  .field-input[aria-invalid='true'] {
+    @apply border-red-700 bg-red-50;
+  }
+  .field-error {
+    @apply mt-1 text-sm font-medium text-red-700;
+  }
+}

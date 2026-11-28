@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Candidatura — Nexova Solutions</title>
+    <meta
+      name="description"
+      content="Envía tu candidatura a Nexova Solutions: datos personales, experiencia, habilidades e idiomas."
+    />
+    <link rel="canonical" href="https://www.nexova.example/application.html" />
+    <link rel="alternate" hreflang="es" href="https://www.nexova.example/application.html" />
+    <link rel="alternate" hreflang="en" href="https://www.nexova.example/en/apply.html" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.nexova.example/#organization",
+            "name": "Nexova Solutions",
+            "url": "https://www.nexova.example/",
+            "email": "contacto@nexova.example"
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://www.nexova.example/application.html",
+            "name": "Candidatura — Nexova Solutions",
+            "url": "https://www.nexova.example/application.html",
+            "inLanguage": "es",
+            "isPartOf": { "@id": "https://www.nexova.example/#website" },
+            "about": { "@id": "https://www.nexova.example/#organization" }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="flex min-h-screen flex-col font-sans">
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-20 focus:rounded focus:bg-white focus:px-3 focus:py-2"
+      >Saltar al contenido</a
+    >
+
+    <header class="sticky top-0 z-10 border-b border-slate-200 bg-white/95 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 sm:px-6">
+        <a href="index.html" class="flex items-center gap-2 text-xl font-bold text-brand-900" aria-label="Nexova Solutions — Inicio">
+          <svg class="h-9 w-9" viewBox="0 0 40 40" role="img" aria-label="Logotipo de Nexova">
+            <rect width="40" height="40" rx="9" fill="#4338ca" />
+            <path d="M11 29V11h4l10 12V11h4v18h-4L15 17v12z" fill="#fff" />
+          </svg>
+          <span>Nexova<span class="text-brand-700"> Solutions</span></span>
+        </a>
+
+        <button
+          type="button"
+          id="menu-toggle"
+          class="rounded-md border border-slate-400 px-3 py-2 text-sm font-medium text-slate-800 md:hidden"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          Menú
+        </button>
+
+        <nav id="site-nav" aria-label="Navegación principal" class="hidden w-full md:block md:w-auto">
+          <ul class="flex flex-col gap-1 text-sm font-medium md:flex-row md:items-center md:gap-4">
+            <li><a class="nav-link" href="index.html#servicios">Servicios</a></li>
+            <li><a class="nav-link" href="index.html#por-que">Por qué Nexova</a></li>
+            <li><a class="nav-link" href="index.html#contacto">Contacto</a></li>
+            <li>
+              <a class="btn-primary !px-4 !py-2" href="application.html" aria-current="page">Aplicar</a>
+            </li>
+            <li>
+              <a
+                class="nav-link border border-slate-300 !py-1"
+                href="en/apply.html"
+                hreflang="en"
+                lang="en"
+                aria-label="Cambiar el idioma a inglés"
+                >English</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido" class="flex-1">
+      <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+        <h1 class="text-3xl font-bold text-brand-900">Envía tu candidatura</h1>
+        <p class="mb-8 mt-2 text-slate-700">
+          Completa tus datos y cuéntanos tu experiencia. Los campos marcados con
+          <span aria-hidden="true">*</span><span class="sr-only">asterisco</span> son obligatorios.
+        </p>
+
+        <div id="error-summary" tabindex="-1" role="alert" hidden class="mb-8 rounded-lg border border-red-700 bg-red-50 p-4 text-red-900">
+          <p class="font-semibold">Revisa los siguientes campos:</p>
+          <ul id="error-summary-list" class="mt-2 list-disc space-y-1 pl-5 text-sm"></ul>
+        </div>
+
+        <div id="success" tabindex="-1" role="status" hidden class="rounded-lg border border-green-700 bg-green-50 p-6">
+          <h2 class="text-xl font-semibold text-green-900">¡Candidatura validada!</h2>
+          <p class="mt-2 text-green-900">
+            Tus datos son correctos. Por ahora el formulario solo valida la información y no la envía a ningún
+            servidor.
+          </p>
+          <button type="button" id="reset" class="btn-primary mt-4 !px-4 !py-2">Rellenar otra candidatura</button>
+        </div>
+
+        <form id="application-form" novalidate class="space-y-10" aria-describedby="form-note">
+          <fieldset class="space-y-4">
+            <legend class="text-xl font-semibold text-brand-900">Datos personales</legend>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label class="field-label" for="firstName">Nombre <span aria-hidden="true">*</span></label>
+                <input class="field-input" id="firstName" name="firstName" type="text" data-label="Nombre" autocomplete="given-name" maxlength="60" required aria-required="true" aria-describedby="firstName-error" />
+                <p class="field-error" id="firstName-error" hidden></p>
+              </div>
+              <div>
+                <label class="field-label" for="lastName">Apellidos <span aria-hidden="true">*</span></label>
+                <input class="field-input" id="lastName" name="lastName" type="text" data-label="Apellidos" autocomplete="family-name" maxlength="60" required aria-required="true" aria-describedby="lastName-error" />
+                <p class="field-error" id="lastName-error" hidden></p>
+              </div>
+              <div>
+                <label class="field-label" for="email">Correo electrónico <span aria-hidden="true">*</span></label>
+                <input class="field-input" id="email" name="email" type="email" data-label="Correo electrónico" autocomplete="email" maxlength="254" required aria-required="true" aria-describedby="email-error" />
+                <p class="field-error" id="email-error" hidden></p>
+              </div>
+              <div>
+                <label class="field-label" for="phone">Teléfono</label>
+                <p class="field-hint" id="phone-hint">Opcional. Incluye el prefijo del país, por ejemplo +34 600 000 000.</p>
+                <input class="field-input" id="phone" name="phone" type="tel" data-label="Teléfono" autocomplete="tel" maxlength="20" aria-describedby="phone-hint phone-error" />
+                <p class="field-error" id="phone-error" hidden></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="space-y-4">
+            <legend class="text-xl font-semibold text-brand-900">Ubicación</legend>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label class="field-label" for="postalCode">Código postal <span aria-hidden="true">*</span></label>
+                <p class="field-hint" id="postalCode-hint">Escribe el código postal de tu zona; se admiten letras y números.</p>
+                <input class="field-input" id="postalCode" name="postalCode" type="text" data-label="Código postal" autocomplete="postal-code" inputmode="text" maxlength="12" required aria-required="true" aria-describedby="postalCode-hint postalCode-error" />
+                <p class="field-error" id="postalCode-error" hidden></p>
+              </div>
+              <div>
+                <label class="field-label" for="city">Ciudad <span aria-hidden="true">*</span></label>
+                <input class="field-input" id="city" name="city" type="text" data-label="Ciudad" autocomplete="address-level2" maxlength="100" required aria-required="true" aria-describedby="city-error" />
+                <p class="field-error" id="city-error" hidden></p>
+              </div>
+              <div>
+                <label class="field-label" for="country">País <span aria-hidden="true">*</span></label>
+                <input class="field-input" id="country" name="country" type="text" data-label="País" autocomplete="country-name" maxlength="100" required aria-required="true" aria-describedby="country-error" />
+                <p class="field-error" id="country-error" hidden></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="space-y-4">
+            <legend class="text-xl font-semibold text-brand-900">Perfil profesional</legend>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label class="field-label" for="currentRole">Puesto actual</label>
+                <input class="field-input" id="currentRole" name="currentRole" data-label="Puesto actual" autocomplete="organization-title" maxlength="100" aria-describedby="currentRole-error" />
+                <p class="field-error" id="currentRole-error" hidden></p>
+              </div>
+              <div>
+                <label class="field-label" for="experienceYears">Años de experiencia <span aria-hidden="true">*</span></label>
+                <input class="field-input" id="experienceYears" name="experienceYears" type="number" inputmode="numeric" min="0" max="60" step="1" data-label="Años de experiencia" required aria-required="true" aria-describedby="experienceYears-error" />
+                <p class="field-error" id="experienceYears-error" hidden></p>
+              </div>
+              <div>
+                <label class="field-label" for="availableFrom">Fecha de disponibilidad</label>
+                <p class="field-hint" id="availableFrom-hint">Opcional. Indica desde cuándo podrías incorporarte.</p>
+                <input class="field-input" id="availableFrom" name="availableFrom" type="date" data-label="Fecha de disponibilidad" aria-describedby="availableFrom-hint availableFrom-error" />
+                <p class="field-error" id="availableFrom-error" hidden></p>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="skills">Habilidades <span aria-hidden="true">*</span></label>
+              <p class="field-hint" id="skills-hint">Sepáralas con comas, por ejemplo: ventas B2B, liderazgo, Excel.</p>
+              <input class="field-input" id="skills" name="skills" type="text" data-label="Habilidades" required aria-required="true" aria-describedby="skills-hint skills-error" />
+              <p class="field-error" id="skills-error" hidden></p>
+            </div>
+
+            <fieldset id="languages" tabindex="-1" aria-describedby="languages-error" class="space-y-3" data-label="Idiomas">
+              <legend id="languages-label" class="field-label">Idiomas <span aria-hidden="true">*</span></legend>
+              <p class="field-error" id="languages-error" hidden></p>
+              <div id="languages-list" class="space-y-3"></div>
+              <button type="button" id="add-language" class="rounded-md border border-brand-700 px-3 py-2 text-sm font-medium text-brand-700 hover:bg-brand-50">
+                Añadir idioma
+              </button>
+            </fieldset>
+
+            <div>
+              <label class="field-label" for="coverLetter">Presentación</label>
+              <p class="field-hint" id="coverLetter-hint">Opcional. Máximo 1000 caracteres.</p>
+              <textarea class="field-input" id="coverLetter" name="coverLetter" rows="4" data-label="Presentación" maxlength="1100" aria-describedby="coverLetter-hint coverLetter-error"></textarea>
+              <p class="field-error" id="coverLetter-error" hidden></p>
+            </div>
+          </fieldset>
+
+          <fieldset class="space-y-4">
+            <legend class="text-xl font-semibold text-brand-900">Currículum</legend>
+            <div>
+              <label class="field-label" for="cv">Adjuntar CV</label>
+              <p class="field-hint" id="cv-hint">Opcional. PDF, DOC o DOCX de hasta 5 MB.</p>
+              <input class="mt-1 block w-full text-sm" id="cv" name="cv" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" data-label="CV" aria-describedby="cv-hint cv-error" />
+              <p class="field-error" id="cv-error" hidden></p>
+            </div>
+          </fieldset>
+
+          <fieldset class="space-y-2">
+            <legend class="text-xl font-semibold text-brand-900">Privacidad</legend>
+            <div class="flex items-start gap-3">
+              <input class="mt-1 h-5 w-5" id="consent" name="consent" type="checkbox" data-label="Consentimiento" required aria-required="true" aria-describedby="consent-error" />
+              <label class="text-sm text-slate-900" for="consent">
+                Acepto el tratamiento de mis datos personales para procesos de selección conforme al RGPD y la CCPA.
+                <span aria-hidden="true">*</span>
+              </label>
+            </div>
+            <p class="field-error" id="consent-error" hidden></p>
+          </fieldset>
+
+          <div>
+            <p class="mb-4 text-sm text-slate-700" id="form-note"><span aria-hidden="true">*</span> Campo obligatorio</p>
+            <div class="flex flex-col gap-3 sm:flex-row">
+              <button type="submit" class="btn-primary">Enviar candidatura</button>
+              <button type="reset" class="btn-secondary">Limpiar formulario</button>
+            </div>
+          </div>
+        </form>
+
+        <noscript>
+          <p class="mt-6 rounded border border-amber-600 bg-amber-50 p-4 text-amber-900">
+            Este formulario necesita JavaScript para validar los datos.
+          </p>
+        </noscript>
+      </div>
+    </main>
+
+    <footer class="bg-brand-900 text-indigo-100">
+      <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3">
+        <div>
+          <p class="text-lg font-bold text-white">Nexova Solutions</p>
+          <p class="mt-2 text-sm">Selección de talento, soporte y formación corporativa.</p>
+        </div>
+        <nav aria-label="Enlaces del pie de página">
+          <ul class="space-y-2 text-sm">
+            <li><a class="hover:text-white hover:underline" href="index.html#servicios">Servicios</a></li>
+            <li><a class="hover:text-white hover:underline" href="index.html#por-que">Por qué Nexova</a></li>
+            <li><a class="hover:text-white hover:underline" href="application.html">Aplicar</a></li>
+          </ul>
+        </nav>
+        <p class="text-sm">
+          <a class="hover:text-white hover:underline" href="mailto:contacto@nexova.example">contacto@nexova.example</a
+          ><br />
+          Valencia · Miami
+        </p>
+      </div>
+      <p class="border-t border-white/10 px-4 py-4 text-center text-xs sm:px-6">
+        © <span data-year>2026</span> Nexova Solutions. Todos los derechos reservados. Tratamos tus datos conforme al
+        RGPD y la CCPA.
+      </p>
+    </footer>
+
+    <template id="language-row-template">
+      <div class="grid items-start gap-3 sm:grid-cols-[1fr_10rem_auto]" data-language-row="__ID__">
+        <div>
+          <label class="field-label" for="language-__ID__-name">Idioma <span data-row-number></span></label>
+          <input class="field-input" id="language-__ID__-name" data-label="Idioma" placeholder="Ej.: Inglés" maxlength="40" required aria-required="true" aria-describedby="language-__ID__-name-error" />
+          <p class="field-error" id="language-__ID__-name-error" hidden></p>
+        </div>
+        <div>
+          <label class="field-label" for="language-__ID__-level">Nivel <span data-row-number></span></label>
+          <select class="field-input" id="language-__ID__-level" data-label="Nivel" required aria-required="true" aria-describedby="language-__ID__-level-error">
+            <option value="">Selecciona…</option>
+            <option value="A1">A1</option>
+            <option value="A2">A2</option>
+            <option value="B1">B1</option>
+            <option value="B2">B2</option>
+            <option value="C1">C1</option>
+            <option value="C2">C2</option>
+            <option value="native">Nativo</option>
+          </select>
+          <p class="field-error" id="language-__ID__-level-error" hidden></p>
+        </div>
+        <button type="button" data-remove-language class="mt-6 rounded-md border border-slate-500 px-3 py-2 text-sm hover:border-red-700 hover:text-red-700">
+          Quitar idioma <span class="sr-only" data-row-number></span>
+        </button>
+      </div>
+    </template>
+
+    <script src="js/site.js" defer></script>
+    <script src="js/form.js" type="module"></script>
+  </body>
+</html>
