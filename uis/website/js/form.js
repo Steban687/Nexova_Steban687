@@ -160,7 +160,10 @@ form.addEventListener('submit', (event) => {
   if (!result.valid) {
     Object.keys(result.errors).forEach((key) => touched.add(key));
     renderSummary(result.errors);
-    summary.focus();
+    const firstInvalidField = Object.keys(result.errors)
+      .map((key) => document.getElementById(key))
+      .find(Boolean);
+    firstInvalidField?.focus();
     return;
   }
 

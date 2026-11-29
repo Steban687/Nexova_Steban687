@@ -60,6 +60,22 @@ test('an empty form reports every required field', () => {
   ]);
 });
 
+test('whitespace-only required fields report the required message', () => {
+  const { errors } = validateApplication({
+    ...valid,
+    firstName: '   ',
+    email: '   ',
+    skills: ' ,  ',
+    languages: [{ id: 0, language: '  ', level: '' }],
+  });
+
+  for (const field of ['firstName', 'email', 'language-0-name']) {
+    assert.equal(errors[field], MESSAGES.es.required, `${field} should be required`);
+  }
+  assert.equal(errors.skills, MESSAGES.es.skills);
+  assert.equal(errors['language-0-level'], MESSAGES.es.languageLevel);
+});
+
 for (const [field, override] of [
   ['firstName', { firstName: 'A' }],
   ['firstName', { firstName: 'Ana123' }],

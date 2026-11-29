@@ -43,7 +43,7 @@ También se puede servir el repositorio completo con `npx http-server . -p 3000 
 
 - Validación (`js/validation.js`): nombre y apellidos, correo, teléfono (opcional), código postal, ciudad, país, fecha de disponibilidad (opcional), puesto actual, años de experiencia (0–60), habilidades (1–20), idiomas con nivel (sin duplicados), presentación (≤1000), CV (PDF/DOC/DOCX ≤5 MB) y consentimiento RGPD/CCPA. Los campos de candidatura siguen el tipo `Candidate` de `packages/shared/types`.
 - El formulario utiliza etiquetas asociadas, `fieldset`/`legend`, campos obligatorios nativos, distribución responsive, estados de foco visibles y botones de envío y limpieza. Valida al salir de un campo, mientras se corrigen errores y al enviar; bloquea los datos inválidos y muestra un mensaje de éxito simulado para datos válidos.
-- Los errores se muestran junto a cada campo (`aria-invalid`, `aria-describedby`) y en un resumen con `role="alert"` que recibe el foco al enviar.
+- Los errores se muestran junto a cada campo (`aria-invalid`, `aria-describedby`) y en un resumen con `role="alert"`; al enviar, el foco se desplaza al primer campo inválido para facilitar su corrección.
 - SEO: JSON-LD de schema.org (`Organization`, `WebSite`, `WebPage`), `canonical` y `hreflang` ES/EN.
 - Las landings usan un diseño Tailwind mobile-first; el menú permanece colapsado en móvil/tablet y pasa a navegación horizontal desde `lg`.
 - La ilustración descriptiva del hero usa un SVG de ejemplo autocontenido en un `<img>` con `alt` localizado. El logotipo es un SVG inline con nombre accesible; cualquier imagen descriptiva adicional debe incluir `alt`.
