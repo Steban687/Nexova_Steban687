@@ -33,6 +33,12 @@ function rowNumber(row) {
   return [...list.children].indexOf(row) + 1;
 }
 
+function focusField(field) {
+  if (!field) return;
+  field.focus();
+  field.scrollIntoView({ block: 'center' });
+}
+
 function showError(key, message) {
   const field = document.getElementById(key);
   const error = document.getElementById(`${key}-error`);
@@ -135,7 +141,7 @@ function renderSummary(errors) {
     link.textContent = `${labelFor(key)}: ${message}`;
     link.addEventListener('click', (event) => {
       event.preventDefault();
-      document.getElementById(key)?.focus();
+      focusField(document.getElementById(key));
     });
     item.append(link);
     summaryList.append(item);
@@ -163,7 +169,7 @@ form.addEventListener('submit', (event) => {
     const firstInvalidField = Object.keys(result.errors)
       .map((key) => document.getElementById(key))
       .find(Boolean);
-    firstInvalidField?.focus();
+    focusField(firstInvalidField);
     return;
   }
 
