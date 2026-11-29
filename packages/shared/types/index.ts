@@ -27,6 +27,10 @@ export interface Candidate extends BaseEntity {
   lastName: string;
   email: string;
   phone?: string;
+  postalCode?: string;
+  city?: string;
+  country?: string;
+  availableFrom?: string;
   cvUrl?: string;
   parsedCv?: Record<string, unknown>;
   skills: string[];

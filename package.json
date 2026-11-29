@@ -1,0 +1,16 @@
+{
+  "name": "nexova-solutions",
+  "private": true,
+  "type": "module",
+  "description": "Herramientas de desarrollo de la web corporativa (uis/website)",
+  "scripts": {
+    "dev": "http-server uis/website -p 4173 -a 0.0.0.0 -c-1",
+    "build:css": "tailwindcss -c uis/website/tailwind.config.cjs -i uis/website/src/input.css -o uis/website/css/styles.css --minify",
+    "watch:css": "npm run build:css -- --watch",
+    "test": "node --test \"uis/website/js/*.test.js\""
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "tailwindcss": "^3.4.4"
+  }
+}

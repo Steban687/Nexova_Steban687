@@ -6,7 +6,9 @@ El proyecto Nexova cuenta con una primera implementación del flujo de selecció
 
 El agente dispone de plantillas de comunicación en español e inglés para los estados de candidatura, confirmaciones de entrevista y seguimientos.
 
-La ubicación prevista del código de producto está documentada en [AGENTS.md](../AGENTS.md#ubicación-del-código-de-producto). La plantilla ya incluye `uis/` y `services/`; las aplicaciones `uis/website/` y `uis/backoffice/` se crearán allí cuando se necesiten.
+La ubicación prevista del código de producto está documentada en [AGENTS.md](../AGENTS.md#ubicación-del-código-de-producto). La plantilla ya incluye `uis/` y `services/`; `uis/backoffice/` se creará allí cuando se necesite.
+
+La web corporativa ya existe en [uis/website/](../uis/website/README.md) como sitio estático (HTML semántico + Tailwind CSS + JavaScript): landing (`index.html`, `en/index.html`) y formulario de candidatura (`application.html`, `en/apply.html`) con validación en cliente, aún sin conexión a ningún servicio. `aplicar.html` redirige a la nueva ruta en español. Se sirve con `npm run dev` desde la raíz.
 
 ## Últimos cambios
 

@@ -1,0 +1,17 @@
+README.md
+pyproject.toml
+agents/orchestrator.py
+agents/_template/agent.py
+agents/selection/agent.py
+agents/selection/test_agent.py
+nexova_solutions.egg-info/PKG-INFO
+nexova_solutions.egg-info/SOURCES.txt
+nexova_solutions.egg-info/dependency_links.txt
+nexova_solutions.egg-info/requires.txt
+nexova_solutions.egg-info/top_level.txt
+services/__init__.py
+services/selection/__init__.py
+services/selection/service.py
+services/selection/test_service.py
+services/shared/__init__.py
+services/shared/base_service.py
