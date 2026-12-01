@@ -393,3 +393,5 @@ Para reportar problemas, solicitar características o contribuir:
 
 **Última Actualización**: 2024-12-01
 **Responsable**: Equipo de Ingeniería de IA de Nexova
+
+// como correr openclaw:  python agents/openclaw/agent.py
