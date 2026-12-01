@@ -1,0 +1,133 @@
+{
+  "agent": {
+    "name": "openclaw",
+    "internalName": "Kai",
+    "displayName": "Harbys",
+    "version": "0.1.0",
+    "role": "General-purpose AI Assistant for Nexova Solutions",
+    "description": "OpenClaw is a multipurpose AI chatbot/assistant for Nexova Solutions with personalized greeting, emoji support, and conversational capabilities."
+  },
+  "configuration": {
+    "defaultLanguage": "es",
+    "supportedLanguages": ["es", "en"],
+    "greeting": "¡Hola, soy Harbys, ¿Como vas pssss, en que te puedo ayudar?",
+    "timezone": "UTC"
+  },
+  "emoji": {
+    "totalAvailable": 76,
+    "categories": {
+      "emotions": {
+        "count": 15,
+        "examples": ["😊", "😄", "❤️", "🔥", "⭐"]
+      },
+      "work": {
+        "count": 15,
+        "examples": ["💻", "💼", "📊", "📋", "💡"]
+      },
+      "communication": {
+        "count": 15,
+        "examples": ["💬", "📢", "🔔", "🤝", "✅"]
+      },
+      "time": {
+        "count": 10,
+        "examples": ["⏰", "⏳", "📅", "🗓️"]
+      },
+      "status": {
+        "count": 11,
+        "examples": ["✔️", "✅", "❌", "⚠️", "ℹ️"]
+      },
+      "categories": {
+        "count": 10,
+        "examples": ["👥", "🎓", "🤝", "💰", "🎯"]
+      }
+    }
+  },
+  "capabilities": [
+    "Personalized greeting and interaction",
+    "Emoji support with configurable library",
+    "Multilingual assistance (Spanish and English)",
+    "General-purpose support for inquiries and guidance",
+    "Configuration management and export",
+    "Emoji retrieval by name or category"
+  ],
+  "features": {
+    "emoji": {
+      "enabled": true,
+      "useInGreeting": false,
+      "configurable": true,
+      "categoryBased": true
+    },
+    "greeting": {
+      "personalizable": true,
+      "withEmojiList": true,
+      "multilingual": true
+    },
+    "configuration": {
+      "exportable": true,
+      "customizable": true,
+      "versionTracking": true
+    }
+  },
+  "structure": {
+    "mainModule": "agent.py",
+    "classes": [
+      "EmojiConfig",
+      "OpenClawConfig"
+    ],
+    "functions": [
+      "init_openclaw",
+      "generate_greeting_message",
+      "print_emoji_list"
+    ],
+    "constants": [
+      "AGENT_NAME",
+      "AGENT_DISPLAY_NAME",
+      "AGENT_INTERNAL_NAME",
+      "GREETING",
+      "DEFAULT_EMOJI_CONFIG"
+    ]
+  },
+  "testing": {
+    "framework": "pytest",
+    "testFile": "tests/test_agent.py",
+    "totalTests": 32,
+    "coverage": {
+      "EmojiConfig": 8,
+      "OpenClawConfig": 5,
+      "Initialization": 4,
+      "GreetingGeneration": 3,
+      "AgentConstants": 2,
+      "EmojiDefaults": 2,
+      "Integration": 3,
+      "EmojiCategories": 2
+    }
+  },
+  "documentation": {
+    "readmeEN": "README.md",
+    "readmeES": "README.es.md",
+    "testDocumentation": "tests/README.md",
+    "languages": ["English", "Spanish"]
+  },
+  "usage": {
+    "basic": {
+      "initialize": "openclaw = init_openclaw()",
+      "greeting": "greeting = generate_greeting_message(openclaw)",
+      "getEmoji": "emoji_config.get_emoji('rocket')",
+      "listEmojis": "print_emoji_list()"
+    },
+    "customization": {
+      "customName": "init_openclaw(name='CustomName')",
+      "customGreeting": "init_openclaw(greeting='Custom greeting')",
+      "customLanguage": "init_openclaw(language='en')"
+    }
+  },
+  "metadata": {
+    "createdAt": "2024-12-01T17:19:58Z",
+    "author": "Nexova AI Engineering Team",
+    "maintainer": "Nexova AI Engineering Team",
+    "repository": "Steban687/Nexova_Steban687",
+    "path": "agents/openclaw/",
+    "status": "Active",
+    "lastUpdated": "2024-12-01"
+  }
+}
