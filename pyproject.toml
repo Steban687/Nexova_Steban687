@@ -13,7 +13,9 @@ authors = [
     {name = "Nexova Solutions", email = "hello@nexova.com"},
 ]
 
-dependencies = []
+dependencies = [
+    "openai>=1.0",
+]
 
 [project.optional-dependencies]
 dev = [

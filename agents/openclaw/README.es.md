@@ -12,6 +12,7 @@
 **OpenClaw** es un asistente chatbot de IA multiusos para Nexova Solutions. Conocido internamente como **Kai**, el agente se presenta como **Harbys** a los usuarios.
 
 El agente proporciona:
+
 - ✨ Saludo personalizado e interacción conversacional
 - 🎨 Soporte de emojis con librería configurable para comunicación mejorada
 - 💬 Asistencia multilingüe (Español e Inglés)
@@ -22,6 +23,7 @@ El agente proporciona:
 ## Características
 
 ### 1. **Saludo Personalizado**
+
 ```
 ¡Hola, soy Harbys, ¿Como vas pssss, en que te puedo ayudar?
 ```
@@ -32,14 +34,14 @@ OpenClaw incluye una configuración exhaustiva de emojis organizados por categor
 
 #### 📌 Categorías de Emojis Disponibles:
 
-| Categoría | Cantidad | Ejemplos |
-|-----------|----------|----------|
-| **Emociones** | 15 | 😊 😄 ❤️ 🔥 ⭐ ✨ |
-| **Trabajo** | 15 | 💻 💼 📊 📋 💡 🛠️ |
-| **Comunicación** | 15 | 💬 📢 🔔 🤝 ✅ |
-| **Tiempo y Horarios** | 10 | ⏰ ⏳ 📅 🗓️ |
-| **Estado** | 11 | ✔️ ✅ ❌ ⚠️ ℹ️ |
-| **Categorías** | 10 | 👥 🎓 🤝 💰 🎯 |
+| Categoría             | Cantidad | Ejemplos          |
+| --------------------- | -------- | ----------------- |
+| **Emociones**         | 15       | 😊 😄 ❤️ 🔥 ⭐ ✨ |
+| **Trabajo**           | 15       | 💻 💼 📊 📋 💡 🛠️ |
+| **Comunicación**      | 15       | 💬 📢 🔔 🤝 ✅    |
+| **Tiempo y Horarios** | 10       | ⏰ ⏳ 📅 🗓️       |
+| **Estado**            | 11       | ✔️ ✅ ❌ ⚠️ ℹ️    |
+| **Categorías**        | 10       | 👥 🎓 🤝 💰 🎯    |
 
 **Total**: 76 emojis disponibles listos para usar
 
@@ -147,13 +149,18 @@ config_dict = openclaw.to_dict()
 
 ## Ejecutar de Forma Independiente
 
-Ejecuta el módulo del agente directamente para ver la configuración y lista de emojis:
+Ejecuta el módulo del agente directamente para ver la configuración y lista de emojis e iniciar una sesión interactiva:
 
 ```bash
 python agents/openclaw/agent.py
 ```
 
+En la sesión puedes usar `ayuda`, `emojis` y `salir` (también `exit` o `quit`). Los mensajes generales se envían a OpenAI, con el contexto reciente de la conversación.
+
+Configura `OPENAI_API_KEY` en el entorno antes de iniciar el agente. Opcionalmente, define `OPENAI_MODEL` (por defecto `gpt-4o-mini`). No guardes la clave en el código ni la compartas en el chat.
+
 Salida:
+
 ```
 ======================================================================
 🎯 OpenClaw Agent Configuration
@@ -186,6 +193,7 @@ version             : 0.1.0
 ## Guía de Referencia de Emojis
 
 ### Emociones
+
 - 😊 `happy` — Feliz, contento
 - 😄 `smile` — Cara sonriente
 - 😆 `laugh` — Riendo a carcajadas
@@ -203,6 +211,7 @@ version             : 0.1.0
 - ⚡ `lightning` — Energía, velocidad
 
 ### Trabajo y Productividad
+
 - 💻 `laptop` — Computadora
 - 💼 `briefcase` — Negocio
 - 📊 `chart` — Análisis, datos
@@ -220,6 +229,7 @@ version             : 0.1.0
 - 🎯 `target` — Objetivo, meta
 
 ### Comunicación
+
 - 💬 `chat` — Chat, conversación
 - 💭 `speech_bubble` — Pensamiento, diálogo
 - 📢 `loud` — Anuncio
@@ -237,6 +247,7 @@ version             : 0.1.0
 - ✅ `check` — Confirmado, hecho
 
 ### Tiempo y Horarios
+
 - ⏰ `clock` — Reloj, alarma
 - ⏳ `hourglass` — Tiempo, esperando
 - 📆 `calendar_days` — Calendario
@@ -249,6 +260,7 @@ version             : 0.1.0
 - 🔜 `soon` — Próximamente
 
 ### Estado y Respuesta
+
 - ✔️ `success` — Éxito
 - ✅ `done` — Completado
 - ❌ `failed` — Fallido
@@ -262,6 +274,7 @@ version             : 0.1.0
 - ⬇️ `arrow_down` — Abajo, disminuir
 
 ### Categorías
+
 - 👥 `people` — Equipo, grupo
 - 👨‍💼 `team` — Equipo profesional
 - 👤 `user` — Usuario individual
@@ -385,6 +398,7 @@ openclaw = init_openclaw(language="en")
 ## Soporte e Incidencias
 
 Para reportar problemas, solicitar características o contribuir:
+
 1. Revisa pruebas existentes en `tests/`
 2. Actualiza pruebas cuando modifiques el comportamiento del agente
 3. Documenta cualquier nueva característica en este README
@@ -394,4 +408,4 @@ Para reportar problemas, solicitar características o contribuir:
 **Última Actualización**: 2024-12-01
 **Responsable**: Equipo de Ingeniería de IA de Nexova
 
-// como correr openclaw:  python agents/openclaw/agent.py
+// como correr openclaw: python agents/openclaw/agent.py

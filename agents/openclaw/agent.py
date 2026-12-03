@@ -12,9 +12,11 @@ This agent provides:
 """
 
 import logging
+import os
 from typing import Optional, Dict, List, Any
 from datetime import datetime, timezone
 from dataclasses import dataclass, field
+from openai import OpenAI, OpenAIError
 
 logger = logging.getLogger(__name__)
 
@@ -219,7 +221,8 @@ class OpenClawConfig:
     emoji_config: EmojiConfig = field(default_factory=EmojiConfig)
     language: str = "es"  # Default language: Spanish
     version: str = AGENT_VERSION
-    created_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+    created_at: datetime = field(
+        default_factory=lambda: datetime.now(timezone.utc))
 
     def to_dict(self) -> Dict[str, Any]:
         """Convert configuration to dictionary."""
@@ -295,6 +298,81 @@ def generate_greeting_message(config: OpenClawConfig, include_emojis: bool = Fal
     return message
 
 
+def generate_ai_response(
+    message: str,
+    conversation_history: List[Dict[str, str]],
+    config: OpenClawConfig,
+    client: Optional[Any] = None,
+) -> str:
+    """Generate a response with OpenAI and retain recent conversation context."""
+    api_key = os.getenv("OPENAI_API_KEY")
+    if client is None:
+        if not api_key:
+            raise ValueError("OPENAI_API_KEY no está configurada.")
+        client = OpenAI(api_key=api_key)
+
+    messages = [
+        {
+            "role": "system",
+            "content": f"{AGENT_SYSTEM_PROMPT}\nDefault language: {config.language}.",
+        },
+        *conversation_history,
+        {"role": "user", "content": message},
+    ]
+    completion = client.chat.completions.create(
+        model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
+        messages=messages,
+    )
+    response = completion.choices[0].message.content
+    if not response:
+        raise RuntimeError("El modelo devolvió una respuesta vacía.")
+
+    conversation_history.extend([
+        {"role": "user", "content": message},
+        {"role": "assistant", "content": response},
+    ])
+    del conversation_history[:-20]
+    return response
+
+
+def run_interactive_session(config: OpenClawConfig) -> None:
+    """Keep a terminal session open and process local assistant commands."""
+    print(generate_greeting_message(config))
+    print("Comandos: ayuda, emojis, salir")
+    conversation_history: List[Dict[str, str]] = []
+
+    while True:
+        try:
+            message = input("Tú: ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print("\nHarbys: ¡Hasta luego!")
+            break
+
+        if not message:
+            continue
+
+        command = message.casefold()
+        if command in {"salir", "exit", "quit"}:
+            print("Harbys: ¡Hasta luego!")
+            break
+        if command in {"ayuda", "help", "/help"}:
+            print(
+                "Harbys: Puedes usar 'emojis' para ver los emojis o 'salir' para cerrar la sesión.")
+        elif command in {"emojis", "/emojis"}:
+            print_emoji_list()
+        else:
+            try:
+                response = generate_ai_response(
+                    message, conversation_history, config)
+            except (OpenAIError, RuntimeError, ValueError):
+                logger.exception(
+                    "No se pudo generar una respuesta conversacional.")
+                print(
+                    "Harbys: No pude generar una respuesta. Verifica OPENAI_API_KEY, OPENAI_MODEL y tu conexión.")
+            else:
+                print(f"Harbys: {response}")
+
+
 # ─── Main Entry Point ───────────────────────────────────────────────────────
 
 if __name__ == "__main__":
@@ -314,8 +392,4 @@ if __name__ == "__main__":
     print("=" * 70)
     print_emoji_list()
 
-    print("\n" + "=" * 70)
-    print("👋 Greeting Message")
-    print("=" * 70)
-    print(generate_greeting_message(openclaw, include_emojis=False))
-    print()
+    

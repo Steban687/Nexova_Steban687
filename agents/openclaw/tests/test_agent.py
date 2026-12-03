@@ -3,13 +3,16 @@ Unit tests for OpenClaw agent configuration and functionality.
 """
 
 import pytest
+from unittest.mock import Mock
 from datetime import datetime, timezone
 from agents.openclaw.agent import (
     OpenClawConfig,
     EmojiConfig,
     init_openclaw,
     generate_greeting_message,
+    generate_ai_response,
     print_emoji_list,
+    run_interactive_session,
     AGENT_NAME,
     AGENT_DISPLAY_NAME,
     AGENT_INTERNAL_NAME,
@@ -223,6 +226,57 @@ class TestGreetingGeneration:
         greeting = generate_greeting_message(openclaw)
 
         assert custom_greeting == greeting
+
+
+class TestInteractiveSession:
+    def test_interactive_session_processes_commands_until_exit(self, monkeypatch, capsys):
+        messages = iter(["ayuda", "emojis", "salir"])
+        monkeypatch.setattr("builtins.input", lambda _: next(messages))
+
+        run_interactive_session(init_openclaw())
+
+        output = capsys.readouterr().out
+        assert "Comandos: ayuda, emojis, salir" in output
+        assert "todavía no tengo conectado" not in output
+        assert "Emojis Disponibles en OpenClaw" in output
+        assert "¡Hasta luego!" in output
+
+    def test_interactive_session_reports_missing_api_key(self, monkeypatch, capsys):
+        messages = iter(["¿Qué servicios ofrece Nexova?", "salir"])
+        monkeypatch.setattr("builtins.input", lambda _: next(messages))
+        monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+
+        run_interactive_session(init_openclaw())
+
+        output = capsys.readouterr().out
+        assert "Verifica OPENAI_API_KEY" in output
+        assert "¡Hasta luego!" in output
+
+
+class TestAIResponse:
+    def test_generate_ai_response_uses_client_and_keeps_context(self):
+        client = Mock()
+        client.chat.completions.create.return_value.choices = [
+            Mock(message=Mock(content="Harbys responde"))
+        ]
+        history = []
+
+        response = generate_ai_response(
+            "Hola", history, init_openclaw(), client=client)
+
+        assert response == "Harbys responde"
+        assert history == [
+            {"role": "user", "content": "Hola"},
+            {"role": "assistant", "content": "Harbys responde"},
+        ]
+        request_messages = client.chat.completions.create.call_args.kwargs["messages"]
+        assert request_messages[-1] == {"role": "user", "content": "Hola"}
+
+    def test_generate_ai_response_requires_api_key(self, monkeypatch):
+        monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+
+        with pytest.raises(ValueError, match="OPENAI_API_KEY"):
+            generate_ai_response("Hola", [], init_openclaw())
 
 
 class TestAgentConstants:
